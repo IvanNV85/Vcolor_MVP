@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Vibe Color — Custom Styles
-   Supplements Tailwind CSS with base resets and scrollbar config
+   Lumière Palette — Custom Styles & Taste-Skill Enhancements
+   Editorial Haute Colorimétrie Micro-interactions & Resets
    ========================================================================== */
 
 @layer base {
@@ -32,3 +32,118 @@
     scrollbar-width: none; /* Firefox */
     -ms-overflow-style: none; /* IE / Edge */
 }
+
+/* Taste-Skill: Editorial Entrance Animation */
+@keyframes editorialFadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+[data-enter] {
+    animation: editorialFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-enter-delay-1] {
+    animation-delay: 0.15s;
+}
+
+[data-enter-delay-2] {
+    animation-delay: 0.3s;
+}
+
+[data-enter-delay-3] {
+    animation-delay: 0.45s;
+}
+
+/* Taste-Skill: Interactive Micro-Animation Enhancements */
+.taste-card {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+}
+
+.taste-card:hover {
+    transform: translateY(-4px);
+}
+
+.taste-photo-zoom {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.taste-card:hover .taste-photo-zoom {
+    transform: scale(1.03);
+}
+
+.taste-btn {
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.taste-btn:hover {
+    transform: translateY(-1px);
+}
+
+.taste-btn:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+/* ==========================================================================
+   Interactive Beauty Lab: Draping, Chromatic Wheel & Quiz Styles
+   ========================================================================== */
+
+/* Live Draping Tint Transition */
+#liveDrapeOverlay {
+    transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+    pointer-events: none;
+}
+
+/* 12-Season Chromatic Wheel */
+.wheel-segment {
+    cursor: pointer;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: center;
+}
+
+.wheel-segment:hover {
+    opacity: 0.95;
+    filter: brightness(1.1) drop-shadow(0 2px 8px rgba(119, 90, 25, 0.3));
+}
+
+.wheel-segment.active-segment {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(119, 90, 25, 0.45));
+}
+
+/* Diagnostic Lab Quiz Options */
+.quiz-option-card {
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quiz-option-card:hover {
+    transform: translateY(-2px);
+}
+
+.quiz-option-card:active {
+    transform: translateY(0) scale(0.99);
+}
+
+/* Result Particle Radial Glow */
+@keyframes chromaticPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.08);
+        opacity: 0.9;
+    }
+}
+
+.chromatic-pulse {
+    animation: chromaticPulse 3s ease-in-out infinite;
+}
+
+

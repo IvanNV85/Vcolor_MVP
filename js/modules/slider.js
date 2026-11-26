@@ -34,6 +34,11 @@
             e.preventDefault();
         });
 
+        container.addEventListener('click', (e) => {
+            if (e.target.closest('#sliderHandle')) return;
+            updatePosition(e.clientX);
+        });
+
         window.addEventListener('mouseup', () => {
             isDragging = false;
         });
