@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Studio Phân Tích Sắc Diện Quang Phổ AI — Vibe Color</title>
+  <title>Studio Phân Tích Sắc Diện Quang Phổ AI — V-color</title>
 
   <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -61,40 +61,39 @@
        TOP FIXED NAVIGATION BAR
        ======================================================================== -->
   <header
-    class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_12px_rgba(31,27,24,0.03)]">
-    <div class="h-20 w-full px-margin flex items-center justify-between gap-gutter">
+    class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl border-b border-outline-variant/20 shadow-[0_1px_12px_rgba(31,27,24,0.03)]">
+    <div class="h-20 w-full px-margin-mobile md:px-margin flex items-center justify-between gap-gutter">
 
       <!-- Brand Logo -->
-      <a href="../index.html" class="flex items-center gap-space-md shrink-0">
-        <img alt="Vibe Color Logo" class="h-8 w-auto object-contain"
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh9-t9LJmg-xmOC_87FTKGngybQIMCyPJTeFO6_URin3rpKCIOhrUtUeh6aAA58fS4Oipi4VbUjVoa511wMonafICTKP_TAFF8Vlat2EtsJ-YXMbKLpakW9iN9BrF4puWiS7s0n662v4UXK1prBq5YlfYLuX_kU7lfSz7SSyB2iVDgPCpZeipATmHNB4K7Wvi40_ZKj3vaSAPf3AStXcaIzaTUsEoFpzeOUAZHHe17dM3LrO9kGw8o">
+      <a href="../index.html" class="flex items-center gap-space-md shrink-0 group">
+        <img alt="V-color Logo" class="h-8 w-auto object-contain transition-transform group-hover:scale-105 duration-300"
+          src="../assets/icons/vcolor-logo.svg">
         <div class="flex flex-col">
-          <span class="font-headline-sm text-headline-sm text-primary tracking-wide leading-none">Vibe Color</span>
-          <span class="font-label-sm text-label-sm text-outline tracking-widest uppercase mt-0.5">Haute
-            Colorimetrie</span>
+          <span class="font-headline-sm text-headline-sm text-primary tracking-wide leading-none">V-color</span>
+          <span class="font-label-sm text-label-sm text-outline tracking-widest uppercase mt-0.5">Personal Color AI</span>
         </div>
       </a>
 
       <!-- Main Navigation Menu -->
-      <nav class="hidden xl:flex items-center gap-space-xs p-space-xs bg-surface-container-low rounded-full">
-        <a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-300"
+      <nav class="hidden xl:flex items-center gap-space-xs p-space-xs bg-surface-container-low/90 backdrop-blur-md rounded-full border border-outline-variant/30">
+        <a class="px-space-md py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-300"
           href="../index.html">Trang chủ &amp; Khám phá</a>
-        <a class="px-space-md py-space-xs rounded-full font-label-md text-label-md bg-secondary-container text-on-secondary-container font-semibold shadow-[inset_0_1px_1px_rgba(255,255,255,0.6)]"
+        <a class="px-space-md py-1.5 rounded-full font-label-md text-label-md bg-secondary-container text-on-secondary-container font-semibold shadow-[inset_0_1px_1px_rgba(255,255,255,0.7)] transition-all duration-300"
           href="studio.html">Studio Phân tích AI</a>
-        <a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-300"
+        <a class="px-space-md py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-300"
           href="dossier.html">Hồ sơ Sắc diện</a>
-        <a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-300"
+        <a class="px-space-md py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-300"
           href="cosmetics.html">Trợ lý Mỹ phẩm</a>
       </nav>
 
       <!-- Right Action Items -->
       <div class="flex items-center gap-space-md shrink-0">
-        <a class="hidden md:inline-flex items-center justify-center px-space-lg py-space-sm rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md tracking-wider uppercase transition-all duration-300 hover:bg-primary hover:text-on-primary shadow-[0_4px_16px_-2px_rgba(197,160,89,0.35)]"
+        <a class="hidden md:inline-flex items-center justify-center px-space-lg py-2.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md tracking-wider uppercase transition-all duration-300 hover:bg-primary hover:text-on-primary shadow-[0_4px_16px_-2px_rgba(197,160,89,0.35)]"
           href="dossier.html">
           Xem Hồ Sơ Sắc Ký
         </a>
 
-        <div class="flex items-center gap-space-xs pl-space-xs">
+        <div class="flex items-center gap-space-xs pl-space-xs border-l border-outline-variant/30">
           <button aria-label="Mục đã lưu"
             class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"
             type="button">
@@ -106,12 +105,10 @@
             <span class="material-symbols-outlined text-[20px]">notifications</span>
             <span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-primary"></span>
           </button>
-          <div class="flex items-center gap-space-xs pl-space-xs ml-space-xs">
-            <div class="p-0.5 rounded-full bg-surface-container-high">
-              <img id="topNavAvatar" alt="Profile" class="w-8 h-8 rounded-full object-cover"
-                src="../assets/images/portraits/thao_linh_soft_autumn.jpg">
-            </div>
-          </div>
+          <a href="dossier.html" class="p-0.5 rounded-full bg-surface-container-high hover:ring-2 hover:ring-primary/40 transition-all ml-1">
+            <img id="topNavAvatar" alt="Profile" class="w-8 h-8 rounded-full object-cover"
+              src="../assets/images/portraits/thao_linh_soft_autumn.jpg">
+          </a>
         </div>
       </div>
     </div>
@@ -356,7 +353,7 @@
     <div class="w-full px-margin pt-space-xl pb-space-lg">
       <div class="pt-space-md flex flex-col md:flex-row items-center justify-between gap-space-sm">
         <p class="font-label-sm text-label-sm text-outline">
-          © 2025 Vibe Color. Bản quyền thuộc về Viện Nghiên cứu Sắc diện Á Đông. All rights reserved.
+          © 2025 V-color. Bản quyền thuộc về Viện Nghiên cứu Sắc diện Á Đông. All rights reserved.
         </p>
         <div class="flex items-center gap-space-md font-label-sm text-label-sm text-outline">
           <a class="hover:text-on-surface transition-colors" href="../index.html">Trang chủ</a>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vibe Color — Navigation Module
+   V-color — Navigation Module
    Handles active navigation states, section jumps, and smooth scrolling
    ========================================================================== */
 

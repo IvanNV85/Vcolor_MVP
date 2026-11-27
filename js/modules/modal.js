@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vibe Color — Modal Module
+   V-color — Modal Module
    Handles modal dialogs (Hero studio preview video, etc.)
    ========================================================================== */
 

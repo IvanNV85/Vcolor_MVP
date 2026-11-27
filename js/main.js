@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vibe Color — Main Application Entry Point
+   V-color — Main Application Entry Point
    Orchestrates feature modules upon DOMContentLoaded
    ========================================================================== */
 

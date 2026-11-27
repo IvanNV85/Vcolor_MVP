@@ -1,4 +1,4 @@
-# Vibe Color (Lumière Palette) — Haute Colorimétrie MVP
+# V-color — Personal Color & AI Beauty MVP
 
 > Nền tảng phân tích sắc diện cá nhân quang phổ AI (Personal Color Analysis) dành riêng cho sắc tố da người Á Đông. Dự án MVP phục vụ môn EXE101 (Experiential Entrepreneurship).
 
@@ -30,7 +30,7 @@ VcolorMVP/
 │   ├── dossier.html              # Trang Hồ sơ Sắc diện cá nhân (Personal Dossier)
 │   └── cosmetics.html            # Trang Trợ lý tra cứu & gợi ý mỹ phẩm
 ├── docs/                         # Tài liệu đặc tả hệ thống
-│   └── DESIGN.md                 # Toàn bộ quy chuẩn Design System (Lumière Palette)
+│   └── DESIGN.md                 # Toàn bộ quy chuẩn Design System (V-color)
 ├── index.html                    # Trang Landing Page chính (Trang chủ & Khám phá)
 ├── .gitignore                    # Cấu hình bỏ qua tệp tin Git
 └── README.md                     # Hướng dẫn tổng quan dự án

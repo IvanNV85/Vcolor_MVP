@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vibe Color — Draping Slider Module
+   V-color — Draping Slider Module
    Handles split-view comparison between Warm and Cool palettes
    ========================================================================== */
 
