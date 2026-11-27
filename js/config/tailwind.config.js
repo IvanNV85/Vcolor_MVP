@@ -63,17 +63,19 @@ tailwind.config = {
                 "margin": "3rem"
             },
             fontFamily: {
-                "headline-sm": ["Playfair Display"],
-                "display-lg-mobile": ["Playfair Display"],
-                "label-sm": ["Plus Jakarta Sans"],
-                "body-lg": ["Plus Jakarta Sans"],
-                "display-lg": ["Playfair Display"],
-                "body-md": ["Plus Jakarta Sans"],
-                "label-md": ["Plus Jakarta Sans"],
-                "headline-md": ["Playfair Display"],
-                "headline-lg": ["Playfair Display"],
-                "headline-lg-mobile": ["Playfair Display"],
-                "body-sm": ["Plus Jakarta Sans"]
+                "sans": ["Plus Jakarta Sans", "sans-serif"],
+                "serif": ["Playfair Display", "serif"],
+                "headline-sm": ["Playfair Display", "serif"],
+                "display-lg-mobile": ["Playfair Display", "serif"],
+                "label-sm": ["Plus Jakarta Sans", "sans-serif"],
+                "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+                "display-lg": ["Playfair Display", "serif"],
+                "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                "label-md": ["Plus Jakarta Sans", "sans-serif"],
+                "headline-md": ["Playfair Display", "serif"],
+                "headline-lg": ["Playfair Display", "serif"],
+                "headline-lg-mobile": ["Playfair Display", "serif"],
+                "body-sm": ["Plus Jakarta Sans", "sans-serif"]
             },
             fontSize: {
                 "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600"}],
