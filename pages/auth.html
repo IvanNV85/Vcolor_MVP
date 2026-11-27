@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Đăng Nhập &amp; Đăng Ký — V-color</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Material Symbols Outlined -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet">
+
+  <!-- Main CSS Reset & Tailwind CDN with Config -->
+  <link rel="stylesheet" href="../css/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/config/tailwind.config.js"></script>
+</head>
+
+<body
+  class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container min-h-screen flex flex-col">
+
+  <!-- ========================================================================
+       TOP FIXED NAVIGATION BAR (UNIFIED V-COLOR HEADER)
+       ======================================================================== -->
+  <header
+    class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl border-b border-outline-variant/20 shadow-[0_1px_12px_rgba(31,27,24,0.03)]">
+    <div class="h-20 w-full px-margin-mobile md:px-margin flex items-center justify-between gap-gutter">
+
+      <!-- Brand Logo -->
+      <a href="../index.html" class="flex items-center gap-space-md shrink-0 group">
+        <img alt="V-color Logo"
+          class="h-8 w-auto object-contain transition-transform group-hover:scale-105 duration-300"
+          src="../assets/icons/vcolor-logo.svg">
+        <div class="flex flex-col">
+          <span class="font-headline-sm text-headline-sm text-primary tracking-wide leading-none">V-color</span>
+          <span class="font-label-sm text-label-sm text-outline tracking-widest uppercase mt-0.5">Personal Color
+            AI</span>
+        </div>
+      </a>
+
+      <!-- Main Navigation Menu -->
+      <nav
+        class="hidden xl:flex items-center gap-space-xs p-space-xs bg-surface-container-low/90 backdrop-blur-md rounded-full border border-outline-variant/30">
+        <a class="px-space-md py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-300"
+          href="../index.html">Trang chủ &amp; Khám phá</a>
+        <a class="px-space-md py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-300"
+          href="studio.html">Studio Phân tích AI</a>
+        <a class="px-space-md py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-300"
+          href="dossier.html">Hồ sơ Sắc diện</a>
+        <a class="px-space-md py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-300"
+          href="cosmetics.html">Trợ lý Mỹ phẩm</a>
+      </nav>
+
+      <!-- Right Action Items -->
+      <div class="flex items-center gap-space-md shrink-0">
+        <div class="flex items-center gap-space-xs pl-space-xs">
+          <button aria-label="Mục đã lưu"
+            class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"
+            type="button">
+            <span class="material-symbols-outlined text-[20px]">bookmark</span>
+          </button>
+          <button aria-label="Thông báo"
+            class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors relative"
+            type="button">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-primary"></span>
+          </button>
+          <a href="dossier.html"
+            class="p-0.5 rounded-full bg-surface-container-high hover:ring-2 hover:ring-primary/40 transition-all ml-1">
+            <img id="topNavAvatar" alt="Profile" class="w-8 h-8 rounded-full object-cover"
+              src="../assets/images/portraits/thao_linh_soft_autumn.jpg">
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN AUTHENTICATION WORKSPACE
+       ======================================================================== -->
+  <main
+    class="flex-1 w-full pt-28 pb-16 px-margin-mobile md:px-margin flex items-center justify-center relative overflow-hidden">
+    <!-- Subtle Warm Background Glows -->
+    <div
+      class="absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-primary-fixed-dim/20 blur-3xl pointer-events-none -z-10">
+    </div>
+    <div
+      class="absolute bottom-0 left-1/6 w-96 h-96 rounded-full bg-secondary-container/40 blur-3xl pointer-events-none -z-10">
+    </div>
+
+    <div class="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch" data-enter>
+
+      <!-- Left Editorial Showcase Panel (Desktop) -->
+      <div
+        class="lg:col-span-5 hidden lg:flex flex-col justify-between p-8 rounded-3xl bg-gradient-to-br from-[#F4EFE6] via-[#F7F3EC] to-[#EADFD0] border border-outline-variant/30 shadow-sm relative overflow-hidden">
+        <div class="relative z-10">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest/90 border border-outline-variant/30 mb-6">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            <span class="font-label-sm text-[11px] uppercase tracking-widest text-primary font-semibold">Thành Viên
+              V-color</span>
+          </div>
+
+          <h1 class="font-headline-lg text-3xl text-on-surface leading-tight mb-4">
+            Lưu Trữ Bảng Màu <br>
+            <span class="italic font-normal text-primary">Độc Bản Của Riêng Bạn</span>
+          </h1>
+
+          <p class="font-body-sm text-[13px] text-on-surface-variant leading-relaxed mb-8">
+            Đăng nhập hoặc tạo tài khoản miễn phí để lưu hồ sơ sắc diện, đồng bộ kết quả quét Skin Lens AI và nhận gợi ý
+            mỹ phẩm chuẩn tone da.
+          </p>
+
+          <!-- Feature Highlights -->
+          <ul class="flex flex-col gap-3.5 text-[13px] font-body-sm text-on-surface">
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5"
+                style="font-variation-settings: 'FILL' 1;">palette</span>
+              <span>Lưu trữ vĩnh viễn <strong>Bảng màu 4 mùa &amp; 12 tiểu hệ</strong> của bạn.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5"
+                style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+              <span>Đồng bộ ảnh chân dung &amp; kết quả phân tích từ <strong>Studio AI</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5"
+                style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+              <span>Lưu danh sách son môi, phấn má yêu thích từ <strong>12.000+ sản phẩm</strong>.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Bottom Seasonal Swatch Strip -->
+        <div class="relative z-10 pt-6 mt-8 border-t border-outline-variant/30">
+          <span class="font-label-sm text-[10px] uppercase tracking-widest text-outline block mb-2.5">Dải sắc độ đặc
+            trưng V-color</span>
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full shadow-sm ring-2 ring-white" style="background-color: #F8B195;"
+              title="Spring Peach"></span>
+            <span class="w-8 h-8 rounded-full shadow-sm ring-2 ring-white" style="background-color: #DDA7A5;"
+              title="Summer Rose"></span>
+            <span class="w-8 h-8 rounded-full shadow-sm ring-2 ring-white" style="background-color: #B85B35;"
+              title="Autumn Terracotta"></span>
+            <span class="w-8 h-8 rounded-full shadow-sm ring-2 ring-white" style="background-color: #D48C46;"
+              title="Warm Amber"></span>
+            <span class="w-8 h-8 rounded-full shadow-sm ring-2 ring-white" style="background-color: #880E25;"
+              title="Winter Ruby"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive Auth Card -->
+      <div
+        class="lg:col-span-7 bg-surface-container-lowest rounded-3xl border border-outline-variant/30 shadow-xl p-6 sm:p-10 flex flex-col justify-between">
+        <div>
+          <!-- Mode Switcher Tabs -->
+          <div class="flex items-center p-1 rounded-full bg-surface-container-low border border-outline-variant/30 mb-8"
+            role="tablist">
+            <button type="button" id="tabLogin" data-auth-tab="login" role="tab" aria-selected="true"
+              class="taste-btn flex-1 py-2.5 rounded-full font-label-md text-[13px] bg-primary text-on-primary shadow-xs font-semibold">
+              Đăng Nhập
+            </button>
+            <button type="button" id="tabRegister" data-auth-tab="register" role="tab" aria-selected="false"
+              class="taste-btn flex-1 py-2.5 rounded-full font-label-md text-[13px] text-on-surface-variant hover:text-on-surface font-semibold">
+              Đăng Ký Tài Khoản
+            </button>
+          </div>
+
+          <!-- Inline Alert / Feedback Banner -->
+          <div id="authFeedback"
+            class="hidden mb-5 p-3.5 px-4 rounded-2xl border text-[13px] font-body-sm items-center gap-2.5"
+            role="alert">
+            <span id="authFeedbackIcon" class="material-symbols-outlined text-[19px] shrink-0">info</span>
+            <span id="authFeedbackText" class="flex-1"></span>
+          </div>
+
+          <!-- ================================================================
+               LOGIN FORM
+               ================================================================ -->
+          <form id="loginForm" class="flex flex-col gap-4" novalidate>
+            <div class="mb-1">
+              <h2 class="font-headline-sm text-2xl text-on-surface font-semibold">Chào Mừng Trở Lại</h2>
+              <p class="font-body-sm text-[13px] text-on-surface-variant mt-0.5">
+                Nhập email và mật khẩu để truy cập hồ sơ sắc diện của bạn.
+              </p>
+            </div>
+
+            <div>
+              <label for="loginEmail"
+                class="font-label-sm text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold block mb-1.5">
+                Email
+              </label>
+              <div class="relative">
+                <span
+                  class="material-symbols-outlined text-[18px] text-outline absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">mail</span>
+                <input id="loginEmail" type="email" required autocomplete="email" placeholder="vd: thaolinh@gmail.com"
+                  class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface font-body-sm text-[14px] placeholder:text-outline/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all">
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="loginPassword"
+                  class="font-label-sm text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">
+                  Mật khẩu
+                </label>
+                <button type="button" id="forgotPasswordBtn"
+                  class="font-label-sm text-[11px] text-primary hover:underline font-semibold">
+                  Quên mật khẩu?
+                </button>
+              </div>
+              <div class="relative">
+                <span
+                  class="material-symbols-outlined text-[18px] text-outline absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">lock</span>
+                <input id="loginPassword" type="password" required autocomplete="current-password"
+                  placeholder="Nhập mật khẩu của bạn"
+                  class="w-full pl-10 pr-11 py-3 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface font-body-sm text-[14px] placeholder:text-outline/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all">
+                <button type="button" data-toggle-password="loginPassword" aria-label="Hiện/ẩn mật khẩu"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface p-1">
+                  <span class="material-symbols-outlined text-[18px]">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input id="rememberMe" type="checkbox" checked
+                  class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/30 accent-[#775A19]">
+                <span class="font-body-sm text-[13px] text-on-surface-variant">Ghi nhớ đăng nhập</span>
+              </label>
+              <button type="button" id="demoLoginBtn"
+                class="font-label-sm text-[12px] text-primary hover:underline font-semibold">
+                Dùng tài khoản trải nghiệm nhanh
+              </button>
+            </div>
+
+            <button type="submit"
+              class="taste-btn mt-2 w-full py-3.5 rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label-md text-[13px] uppercase tracking-wider font-bold shadow-md flex items-center justify-center gap-2">
+              <span>Đăng Nhập</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+          </form>
+
+          <!-- ================================================================
+               REGISTER FORM
+               ================================================================ -->
+          <form id="registerForm" class="hidden flex-col gap-4" novalidate>
+            <div class="mb-1">
+              <h2 class="font-headline-sm text-2xl text-on-surface font-semibold">Tạo Tài Khoản V-color</h2>
+              <p class="font-body-sm text-[13px] text-on-surface-variant mt-0.5">
+                Miễn phí hoàn toàn — bắt đầu lưu trữ bảng màu cá nhân của bạn.
+              </p>
+            </div>
+
+            <div>
+              <label for="regName"
+                class="font-label-sm text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold block mb-1.5">
+                Họ và tên
+              </label>
+              <div class="relative">
+                <span
+                  class="material-symbols-outlined text-[18px] text-outline absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">person</span>
+                <input id="regName" type="text" required autocomplete="name" placeholder="vd: Nguyễn Thảo Linh"
+                  class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface font-body-sm text-[14px] placeholder:text-outline/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all">
+              </div>
+            </div>
+
+            <div>
+              <label for="regEmail"
+                class="font-label-sm text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold block mb-1.5">
+                Email
+              </label>
+              <div class="relative">
+                <span
+                  class="material-symbols-outlined text-[18px] text-outline absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">mail</span>
+                <input id="regEmail" type="email" required autocomplete="email" placeholder="vd: thaolinh@gmail.com"
+                  class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface font-body-sm text-[14px] placeholder:text-outline/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="regPassword"
+                  class="font-label-sm text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold block mb-1.5">
+                  Mật khẩu (tối thiểu 6 ký tự)
+                </label>
+                <div class="relative">
+                  <span
+                    class="material-symbols-outlined text-[18px] text-outline absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">lock</span>
+                  <input id="regPassword" type="password" required minlength="6" autocomplete="new-password"
+                    placeholder="••••••"
+                    class="w-full pl-10 pr-10 py-3 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface font-body-sm text-[14px] placeholder:text-outline/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all">
+                  <button type="button" data-toggle-password="regPassword" aria-label="Hiện/ẩn mật khẩu"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface p-1">
+                    <span class="material-symbols-outlined text-[18px]">visibility</span>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label for="regConfirmPassword"
+                  class="font-label-sm text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold block mb-1.5">
+                  Nhập lại mật khẩu
+                </label>
+                <div class="relative">
+                  <span
+                    class="material-symbols-outlined text-[18px] text-outline absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">verified_user</span>
+                  <input id="regConfirmPassword" type="password" required minlength="6" autocomplete="new-password"
+                    placeholder="••••••"
+                    class="w-full pl-10 pr-10 py-3 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface font-body-sm text-[14px] placeholder:text-outline/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all">
+                  <button type="button" data-toggle-password="regConfirmPassword" aria-label="Hiện/ẩn mật khẩu"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface p-1">
+                    <span class="material-symbols-outlined text-[18px]">visibility</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <label class="inline-flex items-start gap-2 cursor-pointer select-none pt-1">
+              <input id="regAgreeTerms" type="checkbox" checked
+                class="w-4 h-4 mt-0.5 rounded border-outline-variant text-primary focus:ring-primary/30 accent-[#775A19]">
+              <span class="font-body-sm text-[12px] text-on-surface-variant leading-relaxed">
+                Tôi đồng ý với <a href="#" class="text-primary underline">Điều khoản dịch vụ</a> và <a href="#"
+                  class="text-primary underline">Chính sách bảo mật</a> của V-color.
+              </span>
+            </label>
+
+            <button type="submit"
+              class="taste-btn mt-2 w-full py-3.5 rounded-full bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label-md text-[13px] uppercase tracking-wider font-bold shadow-md flex items-center justify-center gap-2">
+              <span>Đăng Ký Miễn Phí</span>
+              <span class="material-symbols-outlined text-[18px]">person_add</span>
+            </button>
+          </form>
+
+          <!-- Social Divider -->
+          <div class="relative my-6 flex items-center justify-center">
+            <div class="border-t border-outline-variant/30 w-full"></div>
+            <span
+              class="bg-surface-container-lowest px-3 font-label-sm text-[11px] uppercase tracking-wider text-outline shrink-0">
+              Hoặc tiếp tục với
+            </span>
+            <div class="border-t border-outline-variant/30 w-full"></div>
+          </div>
+
+          <!-- Social Quick Login Buttons -->
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" data-social-provider="Google"
+              class="taste-btn py-2.5 px-4 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 font-label-md text-[13px] text-on-surface font-semibold flex items-center justify-center gap-2">
+              <span
+                class="w-4 h-4 rounded-full bg-primary/15 text-primary flex items-center justify-center text-[11px] font-bold">G</span>
+              <span>Google</span>
+            </button>
+            <button type="button" data-social-provider="Facebook"
+              class="taste-btn py-2.5 px-4 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 font-label-md text-[13px] text-on-surface font-semibold flex items-center justify-center gap-2">
+              <span
+                class="w-4 h-4 rounded-full bg-primary/15 text-primary flex items-center justify-center text-[11px] font-bold">f</span>
+              <span>Facebook</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Session Info (shown if user already logged in) -->
+        <div id="loggedInSessionBar"
+          class="hidden mt-6 p-3.5 rounded-2xl bg-primary-fixed/40 border border-primary/30 items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="material-symbols-outlined text-primary text-[20px] shrink-0"
+              style="font-variation-settings: 'FILL' 1;">verified_user</span>
+            <span id="loggedInSessionText" class="font-body-sm text-[12px] text-on-surface font-medium truncate"></span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="dossier.html" class="font-label-sm text-[11px] text-primary font-bold underline">Vào Hồ sơ</a>
+            <button type="button" id="logoutBtn"
+              class="px-2.5 py-1 rounded-full bg-surface-container-lowest text-on-surface text-[11px] font-label-sm font-semibold border border-outline-variant/30 hover:bg-surface-container">
+              Đăng xuất
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="w-full bg-surface-container-low text-on-surface-variant border-t border-outline-variant/20">
+    <div
+      class="w-full px-margin-mobile md:px-margin py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] font-label-sm text-outline">
+      <p>© 2025 V-color. Bản quyền thuộc về Viện Nghiên cứu Sắc diện Á Đông. All rights reserved.</p>
+      <div class="flex items-center gap-space-md">
+        <a class="hover:text-on-surface transition-colors" href="../index.html">Trang chủ</a>
+        <a class="hover:text-on-surface transition-colors" href="studio.html">Studio AI</a>
+        <a class="hover:text-on-surface transition-colors" href="cosmetics.html">Trợ lý Mỹ phẩm</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script src="../js/modules/navigation.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+
+</html>
