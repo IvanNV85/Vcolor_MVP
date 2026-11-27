@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Lumière Palette — Interactive Beauty Lab Module
+   V-color — Interactive Beauty Lab Module
    Handles:
    1. Live Draping Color Palette Tinting
    2. Quick Undertone Diagnostic Lab (30s Mini-Quiz)
@@ -328,48 +328,7 @@
     };
 
     /* ==========================================================================
-       2. LIVE DRAPING COLOR PALETTE CONTROLLER (HERO CHAMBER)
-       ========================================================================== */
-    function initLiveDraping() {
-        const swatches = document.querySelectorAll('[data-drape-hex]');
-        const overlay = document.getElementById('liveDrapeOverlay');
-        const telemetryHex = document.getElementById('telemetryHex');
-        const telemetryName = document.getElementById('telemetryName');
-        const telemetryMatch = document.getElementById('telemetryMatch');
-        const telemetryAdvice = document.getElementById('telemetryAdvice');
-
-        if (!swatches.length) return;
-
-        swatches.forEach(swatch => {
-            swatch.addEventListener('click', function () {
-                // Update active state
-                swatches.forEach(s => s.classList.remove('ring-4', 'ring-primary', 'scale-110'));
-                this.classList.add('ring-4', 'ring-primary', 'scale-110');
-
-                const hex = this.getAttribute('data-drape-hex');
-                const name = this.getAttribute('data-drape-name');
-                const match = this.getAttribute('data-drape-match') || '98.5%';
-                const advice = this.getAttribute('data-drape-advice') || 'Cân bằng vi mạch hoàn hảo';
-                const blend = this.getAttribute('data-drape-blend') || 'color';
-
-                // Apply live overlay tint
-                if (overlay) {
-                    overlay.style.backgroundColor = hex;
-                    overlay.style.mixBlendMode = blend;
-                    overlay.style.opacity = '0.45';
-                }
-
-                // Update Telemetry Panel
-                if (telemetryHex) telemetryHex.textContent = hex;
-                if (telemetryName) telemetryName.textContent = name;
-                if (telemetryMatch) telemetryMatch.textContent = match;
-                if (telemetryAdvice) telemetryAdvice.textContent = advice;
-            });
-        });
-    }
-
-    /* ==========================================================================
-       3. QUICK UNDERTONE DIAGNOSTIC LAB (30s MINI-QUIZ CONTROLLER)
+       2. QUICK UNDERTONE DIAGNOSTIC LAB (30s MINI-QUIZ CONTROLLER)
        ========================================================================== */
     function initQuickDiagnosticLab() {
         const modal = document.getElementById('diagnosticModal');
@@ -642,19 +601,80 @@
     }
 
     /* ==========================================================================
+       4. SUBSCRIPTION BILLING TOGGLE & PLAN SELECTION
+       ========================================================================== */
+    function initSubscriptionSection() {
+        const billingBtns = document.querySelectorAll('.billing-toggle-btn');
+        const priceEls = document.querySelectorAll('[data-price-monthly]');
+        const noteEls = document.querySelectorAll('[data-note-monthly]');
+        const planBtns = document.querySelectorAll('.subscribe-plan-btn');
+        const toast = document.getElementById('subscriptionToast');
+        const toastText = document.getElementById('subscriptionToastText');
+
+        if (!billingBtns.length) return;
+
+        let currentCycle = 'monthly';
+
+        billingBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                const cycle = this.getAttribute('data-billing');
+                if (!cycle || cycle === currentCycle) return;
+                currentCycle = cycle;
+
+                billingBtns.forEach(b => {
+                    const active = b.getAttribute('data-billing') === cycle;
+                    b.classList.toggle('bg-primary', active);
+                    b.classList.toggle('text-on-primary', active);
+                    b.classList.toggle('shadow-xs', active);
+                    b.classList.toggle('text-on-surface-variant', !active);
+                });
+
+                priceEls.forEach(el => {
+                    el.textContent = el.getAttribute(`data-price-${cycle}`);
+                });
+                noteEls.forEach(el => {
+                    el.textContent = el.getAttribute(`data-note-${cycle}`);
+                });
+            });
+        });
+
+        planBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                const planName = this.getAttribute('data-plan');
+                const cycleLabel = currentCycle === 'annual' ? 'chu kỳ Năm (-20%)' : 'chu kỳ Tháng';
+                try {
+                    localStorage.setItem('vibeColor_selectedPlan', JSON.stringify({
+                        plan: planName,
+                        cycle: currentCycle,
+                        timestamp: new Date().toISOString()
+                    }));
+                } catch (err) {
+                    // Ignore storage errors
+                }
+
+                if (toast && toastText) {
+                    toastText.textContent = `Đã ghi nhận gói ${planName} (${cycleLabel}). Bạn có thể bắt đầu quét sắc diện ngay.`;
+                    toast.classList.remove('hidden');
+                    toast.classList.add('flex');
+                }
+            });
+        });
+    }
+
+    /* ==========================================================================
        INITIALIZATION
        ========================================================================== */
     document.addEventListener('DOMContentLoaded', function () {
-        initLiveDraping();
         initQuickDiagnosticLab();
         initChromaticWheel();
+        initSubscriptionSection();
     });
 
     // Global exports for inline triggers
     window.LumiereBeautyLab = {
-        initLiveDraping,
         initQuickDiagnosticLab,
         initChromaticWheel,
+        initSubscriptionSection,
         SEASONS_DATA
     };
 
