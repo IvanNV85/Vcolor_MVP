@@ -66,6 +66,11 @@
 
             <!-- Actions & Status Profile -->
             <div class="flex items-center gap-space-md shrink-0">
+                <a id="authActionBtn" href="pages/auth.html"
+                    class="taste-btn inline-flex items-center justify-center gap-space-xs px-space-md py-2 rounded-full bg-primary-container text-on-primary-container font-label-md text-[12px] tracking-wider uppercase shadow-xs hover:bg-primary hover:text-on-primary transition-all duration-300">
+                    <span id="authActionIcon" class="material-symbols-outlined text-[16px]">login</span>
+                    <span id="authActionLabel">Đăng nhập</span>
+                </a>
                 <div class="flex items-center gap-space-xs pl-space-xs">
                     <button aria-label="Mục đã lưu"
                         class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"
@@ -118,10 +123,9 @@
 
                 <!-- Refined Subcopy -->
                 <p
-                    class="font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-2xl mb-space-xl leading-relaxed">
-                    Công nghệ quang phổ AI đối soát tầng vi mạch (Undertone), độ tương phản và hòa sắc lụa màu chuẩn
-                    Haute Couture
-                    để kiến tạo bảng màu hoàng kim cùng tủ mỹ phẩm hoàn mỹ nhất dành riêng cho bạn.
+                    class="font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-2xl mb-space-xl leading-relaxed text-balance">
+                    Công nghệ AI phân tích sắc tố da (Undertone) và độ tương phản tự nhiên,<br class="hidden md:inline">
+                    giúp bạn chọn đúng bảng màu chuẩn gu cùng mỹ phẩm phù hợp nhất.
                 </p>
 
                 <!-- Primary & Secondary CTAs -->
@@ -1695,6 +1699,7 @@
     </footer>
 
     <!-- Interactive Scripts -->
+    <script src="js/modules/auth_guard.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
     <script src="js/modules/hero_three.js"></script>
     <script src="js/modules/hero_canvas.js"></script>
