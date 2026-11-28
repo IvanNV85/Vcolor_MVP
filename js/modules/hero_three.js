@@ -505,8 +505,8 @@
         silkMesh.position.set(0, -0.3, -1.6);
         scene.add(silkMesh);
 
-        // 2. Interactive Chromatic Pigment Dust
-        const PARTICLE_COUNT = 160;
+        // 2. Interactive Chromatic Pigment Dust (reduced count on mobile for smooth 60fps)
+        const PARTICLE_COUNT = width < 768 ? 65 : 160;
         const dustPositions = new Float32Array(PARTICLE_COUNT * 3);
         const dustVelocities = new Float32Array(PARTICLE_COUNT * 3);
         const dustOrigins = new Float32Array(PARTICLE_COUNT * 3);
@@ -640,9 +640,10 @@
         });
 
         function applyResponsivePositions() {
+            const isMobile = width < 640;
             const isNarrow = width < 920;
-            const scaleFactor = isNarrow ? 0.68 : 1.0;
-            const xSpread = isNarrow ? 0.58 : 1.0;
+            const scaleFactor = isMobile ? 0.54 : (isNarrow ? 0.68 : 1.0);
+            const xSpread = isMobile ? 0.48 : (isNarrow ? 0.58 : 1.0);
             cosmeticItems.forEach(item => {
                 item.responsiveScale = item.baseScale * scaleFactor;
                 item.group.position.x = item.baseX * xSpread;

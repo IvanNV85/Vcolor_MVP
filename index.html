@@ -71,7 +71,7 @@
                     <span id="authActionIcon" class="material-symbols-outlined text-[16px]">login</span>
                     <span id="authActionLabel">Đăng nhập</span>
                 </a>
-                <div class="flex items-center gap-space-xs pl-space-xs">
+                <div class="hidden sm:flex items-center gap-space-xs pl-space-xs">
                     <button aria-label="Mục đã lưu"
                         class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"
                         type="button">
@@ -347,7 +347,7 @@
 
                     <!-- Recommended Product Bar -->
                     <div
-                        class="p-space-sm rounded-xl bg-surface-container-highest/80 border border-outline-variant/30 flex items-center justify-between">
+                        class="p-space-sm rounded-xl bg-surface-container-highest/80 border border-outline-variant/30 flex flex-wrap items-center justify-between gap-3">
                         <div class="flex items-center gap-2">
                             <span class="material-symbols-outlined text-primary text-[20px]">shopping_bag</span>
                             <div>
@@ -1700,6 +1700,7 @@
 
     <!-- Interactive Scripts -->
     <script src="js/modules/auth_guard.js"></script>
+    <script src="js/modules/mobile_nav.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
     <script src="js/modules/hero_three.js"></script>
     <script src="js/modules/hero_canvas.js"></script>

@@ -1,6 +1,6 @@
 /* ==========================================================================
    V-color — Custom Styles & Taste-Skill Enhancements
-   Editorial Haute Colorimétrie Micro-interactions & Resets
+   Editorial Micro-interactions, Resets & Responsive Mobile-First
    ========================================================================== */
 
 @layer base {
@@ -138,6 +138,112 @@
 
 .chromatic-pulse {
     animation: chromaticPulse 3s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Responsive Mobile-First Utilities & Fixes
+   ========================================================================== */
+
+/* Prevent horizontal overflow on mobile viewports */
+html,
+body {
+    overflow-x: clip;
+}
+
+/* Prevent iOS font size zoom on focused inputs */
+input, select, textarea {
+    font-size: 16px !important;
+}
+
+/* Touch-friendly minimum tap target on touch / mobile viewports */
+@media (pointer: coarse), (max-width: 1023px) {
+    button, a.taste-btn, [role="button"], #mobileNavDrawer nav a {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+/* Exception: purely decorative inline links */
+p a, li a, footer a, .breadcrumb a {
+    min-height: unset;
+    min-width: unset;
+}
+
+/* Focus ring for accessibility */
+:focus-visible {
+    outline: 2px solid #C5A059;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Mobile Nav Drawer: smooth hardware-accelerated slide */
+#mobileNavDrawer {
+    will-change: transform;
+}
+
+/* Prevent body scroll when mobile drawer is open */
+body.drawer-open {
+    overflow: hidden;
+}
+
+/* Horizontal scroll containers (filter chips, color swatches) */
+.scroll-x-snap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+.scroll-x-snap::-webkit-scrollbar {
+    display: none;
+}
+.scroll-x-snap > * {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+}
+
+/* Mobile: full-width CTA buttons */
+@media (max-width: 639px) {
+    .mobile-full-cta {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Header: hide subtitle tagline on very small screens */
+    header .tagline-hidden-xs {
+        display: none;
+    }
+}
+
+/* Beauty Lab Quiz Modal – scroll on mobile */
+#diagnosticModal > div {
+    max-height: 92dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Season card images – consistent height on small screens */
+@media (max-width: 767px) {
+    .taste-card .h-60 {
+        height: 180px;
+    }
+}
+
+/* Subscription tier cards on tablet: 2-col before hitting lg */
+@media (min-width: 640px) and (max-width: 1023px) {
+    #subscriptionSection .grid-cols-1 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Smooth scroll on mobile */
+html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Three.js canvas mobile: don't block touch scroll */
+#heroChromaticCanvas {
+    touch-action: none;
 }
 
 
